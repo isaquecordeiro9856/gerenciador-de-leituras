@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BookTracker — adicione ou edite um livro da sua estante.">
+  <meta name="description" content="BookTracker — adicione um livro à sua estante, buscando pelo ISBN.">
   <title>Adicionar livro — BookTracker</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/livro-capa.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body class="min-vh-100 d-flex flex-column">
@@ -46,7 +46,6 @@
 
   <main class="flex-grow-1">
     <div class="container py-4 py-lg-5">
-      <!-- Modo Adicionar. O modo Editar (campos preenchidos) é comportamento da Entrega 3, na mesma página -->
       <nav aria-label="Voltar" class="mb-3">
         <a href="index.html" class="link-bt small"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Voltar para a estante</a>
       </nav>
@@ -55,54 +54,105 @@
         <p class="lead text-secondary medida mb-0">Busque pelo ISBN para preencher os dados automaticamente ou digite você mesmo.</p>
       </header>
 
-      <!-- Layout próprio em CSS Grid (.form-livro): formulário + preview da capa -->
-      <form class="form-livro" action="index.html">
+      <!-- Aviso geral (erro ao salvar ou campos a corrigir). Mostrado com jQuery -->
+      <div class="alert d-none mb-3" id="aviso-form" role="alert"></div>
+
+      <form class="form-livro" id="form-livro" novalidate>
         <div class="painel d-flex flex-column gap-3">
 
           <p class="painel-titulo mb-0"><i class="bi bi-upc-scan" aria-hidden="true"></i>Identificação</p>
+
+          <!-- ID 11 (required, pattern) e ID 12 (regex do ISBN validada em JS) -->
           <div>
             <label for="isbn" class="form-label">ISBN</label>
             <div class="input-group">
-              <input type="text" class="form-control campo-bt" id="isbn" name="isbn" inputmode="numeric" aria-describedby="isbn-ajuda">
-              <button type="button" class="btn btn-outline-primary"><i class="bi bi-search me-1" aria-hidden="true"></i>Buscar</button>
+              <input type="text" class="form-control campo-bt" id="isbn" name="isbn" inputmode="numeric"
+                     required pattern="[0-9\s\-]{10,17}" maxlength="17" placeholder="978-85-359-0277-8"
+                     aria-describedby="isbn-ajuda erro-isbn">
+              <button type="button" class="btn btn-outline-primary" id="buscar-isbn">
+                <span class="spinner-border spinner-border-sm d-none me-1" id="spinner-busca" aria-hidden="true"></span>
+                <i class="bi bi-search me-1" aria-hidden="true"></i>Buscar
+              </button>
             </div>
-            <div id="isbn-ajuda" class="form-text">Use 10 ou 13 dígitos. Se a busca não encontrar o livro, preencha os campos manualmente.</div>
+            <div id="isbn-ajuda" class="form-text">Use 10 ou 13 dígitos. Espaços e hífens são aceitos.</div>
+            <div class="invalid-feedback" id="erro-isbn" aria-live="polite"></div>
           </div>
+
+          <div class="alert d-none mb-0 small" id="aviso-busca" role="status"></div>
 
           <hr class="my-1">
           <p class="painel-titulo mb-0"><i class="bi bi-journal-text" aria-hidden="true"></i>Dados do livro</p>
+
+          <!-- ID 11: obrigatório e tamanho mínimo -->
           <div>
             <label for="titulo" class="form-label">Título</label>
-            <input type="text" class="form-control campo-bt" id="titulo" name="titulo" required>
+            <input type="text" class="form-control campo-bt" id="titulo" name="titulo" required minlength="2" maxlength="120"
+                   aria-describedby="erro-titulo">
+            <div class="invalid-feedback" id="erro-titulo" aria-live="polite"></div>
           </div>
 
           <div>
-            <label for="autores" class="form-label">Autor(es)</label>
-            <input type="text" class="form-control campo-bt" id="autores" name="autores" required>
+            <label for="autor" class="form-label">Autor(es)</label>
+            <input type="text" class="form-control campo-bt" id="autor" name="autor" required minlength="3" maxlength="150"
+                   aria-describedby="erro-autor">
+            <div class="invalid-feedback" id="erro-autor" aria-live="polite"></div>
           </div>
 
+          <!-- ID 21: jQuery Mask Plugin aplica a máscara de quatro dígitos. ID 12: regex no padrão -->
+          <div>
+            <label for="ano" class="form-label">Ano de publicação <span class="text-secondary fw-normal">(opcional)</span></label>
+            <input type="text" class="form-control campo-bt" id="ano" name="ano" inputmode="numeric" maxlength="4"
+                   pattern="\d{4}" placeholder="2020" aria-describedby="erro-ano">
+            <div class="invalid-feedback" id="erro-ano" aria-live="polite"></div>
+          </div>
+
+          <!-- ID 13: select (status) -->
           <div>
             <label for="status" class="form-label">Status</label>
-            <select class="form-select campo-bt" id="status" name="status" required>
+            <select class="form-select campo-bt" id="status" name="status" required aria-describedby="erro-status">
               <option value="" selected disabled>Selecione</option>
               <option value="quero-ler">Quero ler</option>
               <option value="lendo">Lendo</option>
               <option value="lido">Lido</option>
             </select>
+            <div class="invalid-feedback" id="erro-status" aria-live="polite"></div>
+          </div>
+
+          <!-- ID 13: radio (formato) e checkbox (favorito) -->
+          <fieldset>
+            <legend class="form-label fs-6">Formato</legend>
+            <div class="d-flex flex-wrap gap-3">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="formato" id="formato-fisico" value="fisico" checked>
+                <label class="form-check-label" for="formato-fisico">Físico</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="formato" id="formato-ebook" value="ebook">
+                <label class="form-check-label" for="formato-ebook">E-book</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="formato" id="formato-audio" value="audio">
+                <label class="form-check-label" for="formato-audio">Audiolivro</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="favorito" name="favorito">
+            <label class="form-check-label" for="favorito">Marcar como favorito</label>
           </div>
 
           <div class="d-flex flex-column-reverse flex-sm-row gap-2 justify-content-sm-end pt-3 border-top">
             <a href="index.html" class="btn btn-outline-secondary">Cancelar</a>
-            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>Salvar livro</button>
+            <button type="submit" class="btn btn-primary" id="salvar-livro"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>Salvar livro</button>
           </div>
         </div>
 
-        <!-- Preview da capa (vem da Google Books API na Entrega 3; por ora, o visual alternativo) -->
         <aside class="painel text-center" aria-label="Pré-visualização da capa">
           <div class="capa-preview d-flex align-items-center justify-content-center mb-3">
-            <img src="assets/images/livro-capa.svg" alt="Capa ainda não disponível" width="192" height="288">
+            <img src="assets/images/livro-capa.svg" id="capa-livro" alt="Capa ainda não disponível" width="192" height="288">
           </div>
-          <p class="small text-secondary mb-0">A capa aparece aqui depois da busca por ISBN.</p>
+          <p class="small text-secondary mb-0">A capa aparece aqui depois da busca por ISBN (Google Books).</p>
         </aside>
       </form>
     </div>
@@ -116,6 +166,10 @@
     </div>
   </footer>
 
-  <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Ordem: jQuery -> plugin de máscara -> Bootstrap JS -> módulo da página -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/pages/livro-form.js"></script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nome": "Usuário de demonstração",
+      "email": "demo@exemplo.com"
+    }
+  ],
+  "livros": [],
+  "avaliacoes": []
+}
