@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "echo \"Sem testes automatizados nesta etapa\"",
+    "api": "json-server --watch db.json --port 3000",
     "build:css": "sass --quiet-deps --silence-deprecation=import,global-builtin,color-functions,if-function --no-source-map assets/scss/main.scss assets/css/main.css",
     "watch:css": "sass --quiet-deps --silence-deprecation=import,global-builtin,color-functions,if-function --no-source-map --watch assets/scss/main.scss assets/css/main.css"
   },
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "gh-pages": "^6.3.0",
+    "json-server": "^0.17.4",
     "sass": "^1.108.0"
   }
 }
