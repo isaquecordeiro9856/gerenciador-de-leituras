@@ -7,7 +7,7 @@
 
 Aplicação web responsiva para organizar uma biblioteca pessoal: criar uma conta acadêmica de demonstração, cadastrar livros e acompanhar cada um por status de leitura (Quero ler, Lendo, Lido), buscar dados por ISBN e avaliar obras concluídas.
 
-**Estado atual: Entrega 2 — a casca.** As cinco páginas já existem em HTML, Sass e Bootstrap, com layout responsivo. Ainda não há lógica JavaScript, validação, dados nem API: isso é a Entrega 3.
+**Estado atual: Entrega 3 — o motor.** A estante lê os livros do JSON Server (GET) e o formulário grava novos livros (POST), com validação HTML nativa e regex. Filtros e ordenação são lembrados no `localStorage`, e a busca por ISBN consulta a Google Books. Login, cadastro, detalhes do livro, avaliações e edição ficam para as próximas entregas.
 
 ## Links
 
@@ -25,7 +25,9 @@ Aplicação web responsiva para organizar uma biblioteca pessoal: criar uma cont
 | Bootstrap Icons | Ícones. |
 | Google Books API v1 | API pública para buscar título, autoria e capa por ISBN (Entrega 3). |
 | JSON Server | API fake para usuários, livros e avaliações (Entrega 3). |
-| jQuery, uuid | Dependências instaladas para as próximas entregas. |
+| jQuery 4 | Manipulação do DOM, eventos e animações (ID 20). |
+| jQuery Mask Plugin 1.14.16 | Máscara do campo de ano (ID 21), via CDN. |
+| uuid | Dependência instalada, ainda não usada. |
 
 ## Páginas
 
@@ -45,8 +47,14 @@ assets/
   css/         main.css (gerado pelo Sass e versionado, como pede a Entrega 2)
   images/      capas em JPG e WebP e a ilustração de capa
 docs/          prd, architecture, spec, design-brief, design-system, course-roadmap e as capturas em telas/
+js/
+  config.js          URL da API, usuário de demonstração e chaves do localStorage
+  utils/             validacao.js (regex do ISBN e do ano) e armazenamento.js (localStorage com try/catch)
+  services/          json-server.js (GET/POST) e google-books.js (consulta por ISBN)
+  pages/             estante.js (index.html) e livro-form.js (livro-form.html)
 index.html, login.html, cadastro.html, livro-form.html, livro.html   as cinco páginas
-package.json   dependências (Bootstrap, Bootstrap Icons, Sass...) e scripts do Sass
+db.json        base do JSON Server (usuários, livros e avaliações), usada por npm run api
+package.json   dependências (Bootstrap, Bootstrap Icons, Sass, JSON Server...) e scripts
 .gitignore     node_modules/, .env, logs e arquivos de editor
 ```
 
@@ -56,9 +64,14 @@ package.json   dependências (Bootstrap, Bootstrap Icons, Sass...) e scripts do 
 git clone https://github.com/isaquecordeiro9856/gerenciador-de-leituras.git
 cd gerenciador-de-leituras
 npm install
+npm run api
 ```
 
-Abra a pasta no VS Code e abra o `index.html` com a extensão **Live Server**.
+Deixe o terminal do `npm run api` aberto: ele sobe o JSON Server em `http://localhost:3000` usando o `db.json`. Sem ele, a estante mostra uma mensagem de erro e o cadastro não é salvo.
+
+Abra a pasta no VS Code e abra o `index.html` com a extensão **Live Server** (ou direto no navegador).
+
+A busca por ISBN usa a Google Books sem chave de API, que tem limite diário para acessos anônimos. Quando o limite é atingido, a página avisa e você pode preencher os dados manualmente.
 
 Para alterar os estilos, edite os arquivos em `assets/scss/` e recompile:
 
@@ -107,28 +120,28 @@ Também há capturas em 768 × 1024 (`docs/telas/tablet-*.webp`).
 
 ### RA2 — Realizar tratamento de formulários e aplicar validações customizadas no lado cliente
 
-- [ ] ID 11 — Implementa validação HTML nativa (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
-- [ ] ID 12 — Aplica expressões regulares (REGEX) para validações customizadas (e-mail, telefone, datas, etc.)
-- [ ] ID 13 — Utiliza elementos de seleção em formulários (checkbox, radio, select) para coleta de dados.
-- [ ] ID 14 — Implementa leitura e escrita no Web Storage (localStorage/sessionStorage) para persistir dados localmente.
+- [x] ID 11 — Implementa validação HTML nativa (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
+- [x] ID 12 — Aplica expressões regulares (REGEX) para validações customizadas (e-mail, telefone, datas, etc.)
+- [x] ID 13 — Utiliza elementos de seleção em formulários (checkbox, radio, select) para coleta de dados.
+- [x] ID 14 — Implementa leitura e escrita no Web Storage (localStorage/sessionStorage) para persistir dados localmente.
 
 ### RA3 — Aplicar ferramentas para otimização do processo de desenvolvimento web
 
 - [x] ID 15 — Configura ambiente com Node.js e NPM para gerenciamento de pacotes e dependências.
 - [x] ID 16 — Utiliza boas práticas de versionamento no Git/GitHub (branch main ou branches específicos, uso de .gitignore).
-- [ ] ID 17 — Mantém um README.md padronizado, conforme template da disciplina, com checklist preenchido.
-- [ ] ID 18 — Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido.
+- [x] ID 17 — Mantém um README.md padronizado, conforme template da disciplina, com checklist preenchido.
+- [x] ID 18 — Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido.
 - [ ] ID 19 — Configura linters e formatadores (ESLint, Prettier) para manter qualidade e padronização do código.
 
 ### RA4 — Aplicar bibliotecas de funções e componentes em JavaScript para aprimorar a interatividade de páginas web
 
-- [ ] ID 20 — Utiliza jQuery para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos)
-- [ ] ID 21 — Integra e configura um plugin jQuery relevante (ex.: jQuery Mask Plugin) ou outra biblioteca de funções.
+- [x] ID 20 — Utiliza jQuery para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos)
+- [x] ID 21 — Integra e configura um plugin jQuery relevante (ex.: jQuery Mask Plugin) ou outra biblioteca de funções.
 
 ### RA5 — Efetuar requisições assíncronas para uma API fake e APIs públicas, permitindo a obtenção e manipulação de dados dinamicamente
 
-- [ ] ID 22 — Realiza requisições assíncronas para uma API fake (ex.: JSON Server) para persistir dados de um formulário.
-- [ ] ID 23 — Realiza requisições assíncronas para uma API fake para exibir dados na página.
+- [x] ID 22 — Realiza requisições assíncronas para uma API fake (ex.: JSON Server) para persistir dados de um formulário.
+- [x] ID 23 — Realiza requisições assíncronas para uma API fake para exibir dados na página.
 - [ ] ID 24 — Realiza requisições assíncronas para APIs públicas reais (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
 
 ## 📚 Documentação
@@ -145,3 +158,10 @@ Também há capturas em 768 × 1024 (`docs/telas/tablet-*.webp`).
 - **Adicionar e Editar** usam o mesmo formulário (`livro-form.html`), em dois modos.
 - **Avaliação** (1 a 5 estrelas e resenha) existe só nos Detalhes e só para livros com status Lido.
 - **Autenticação** é acadêmica, apenas de demonstração, sobre JSON Server. Use somente credenciais fictícias e nunca guarde senha no Web Storage.
+
+## Escopo da Entrega 3
+
+- Entregue: estante com GET no JSON Server, cadastro com POST, validação nativa e regex, filtros e ordenação no `localStorage`, consulta por ISBN na Google Books (com carregamento, sem resultado e erro), jQuery e máscara do ano.
+- Fora desta entrega: login, cadastro de conta, página de detalhes, avaliações e modo de edição. As páginas existem só como casca visual.
+- ID 24 (API pública) está marcado como pendente: o tratamento de erro foi testado, mas a consulta real com resposta de sucesso não pôde ser verificada porque a Google Books retornou limite de cota.
+- ID 19 (ESLint e Prettier) não foi configurado nesta entrega.
