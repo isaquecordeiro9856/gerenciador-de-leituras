@@ -7,7 +7,9 @@ O vídeo tem duas partes:
 1. **Demonstração do site** (publicado no GitHub Pages).
 2. **Defesa dos IDs**: para cada ID, quatro perguntas e a resposta apontando para o código.
 
-Antes de gravar, rode `npm run api` e abra o site para garantir que o JSON Server está no ar.
+Antes de gravar, rode `npm run api` e abra o site local (Live Server) para garantir que o JSON Server está no ar.
+
+**Atenção:** a demonstração deve ser gravada na versão local, não no GitHub Pages. No site publicado, a estante mostra a mensagem de erro, porque o navegador bloqueia que um site público acesse `localhost` (verificado no navegador em 01/12/2026).
 
 ---
 

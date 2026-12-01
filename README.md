@@ -13,7 +13,7 @@ Aplicação web responsiva para organizar uma biblioteca pessoal: criar uma cont
 
 - **Protótipo (Google Stitch):** https://stitch.google.com/u/1/projects/18205289966603005290?pli=1
 - **Design System:** [docs/design-system.md](docs/design-system.md)
-- **Site em produção:** a partir da Entrega 3
+- **Site publicado (GitHub Pages):** https://isaquecordeiro9856.github.io/gerenciador-de-leituras/ — o layout e as telas aparecem, mas a estante e o cadastro precisam do JSON Server (`npm run api`) rodando em `localhost`. O navegador bloqueia que um site público acesse `localhost`, então a versão publicada mostra a mensagem de erro da estante. Para usar com dados, rode o projeto localmente (instruções abaixo).
 - **Vídeos:** os links do Vídeo 1 e do Vídeo 2 são entregues no Moodle; o Vídeo 3 é da Entrega 3
 
 ## Tecnologias
