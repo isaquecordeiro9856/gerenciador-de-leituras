@@ -62,7 +62,7 @@ Arquivos: `js/utils/armazenamento.js`, `js/config.js` (linhas 12–16), `js/page
 
 1. **O que fica no localStorage e o que fica no sessionStorage?** Filtro e ordenação ficam no `localStorage` (persistem entre visitas). O aviso do cadastro fica no `sessionStorage` e é removido depois de exibido.
 2. **Por que `try/catch` em volta de cada acesso?** O navegador pode bloquear o armazenamento (janela privada ou dados bloqueados). Nesse caso a página usa o valor padrão e continua funcionando.
-3. **O que acontece com um valor inválido salvo no localStorage?** `lerPreferencia` faz `JSON.parse` dentro do `try`, e a página usa o padrão.
+3. **O que acontece com um valor inválido salvo no localStorage?** Há duas camadas. Se o texto não é JSON, o `JSON.parse` dentro do `try` falha e a página usa o padrão. Se é JSON válido mas fora da lista (ex.: `"xyz"`), `lerEscolha` (armazenamento.js) confere a lista permitida (`FILTROS_STATUS` e `ORDENACOES`, em config.js) e volta ao padrão. Sem essa conferência, a grade ficaria vazia.
 4. **Por que não guardar a senha no Web Storage?** Dado sensível ficaria legível no navegador. (Nesta entrega não há login; o usuário é fixo, em `config.js`.)
 
 ### ID 17 — README padronizado
