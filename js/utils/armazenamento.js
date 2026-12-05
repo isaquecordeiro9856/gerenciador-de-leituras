@@ -41,3 +41,10 @@ export function lerAvisoPendente() {
     return null;
   }
 }
+
+// Lê uma escolha salva e só aceita um dos valores permitidos (ID 14). JSON válido não basta:
+// um valor como "xyz" ou 42 seria lido sem erro e esvaziaria a grade.
+export function lerEscolha(chave, opcoesValidas, padrao) {
+  const valor = lerPreferencia(chave, padrao);
+  return opcoesValidas.includes(valor) ? valor : padrao;
+}

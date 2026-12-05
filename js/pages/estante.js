@@ -2,8 +2,8 @@
 // filtros e ordenação guardados no localStorage (ID 14) e jQuery nas animações e eventos (ID 20).
 /* global $ */
 import { listarLivros } from '../services/json-server.js';
-import { lerPreferencia, salvarPreferencia, lerAvisoPendente } from '../utils/armazenamento.js';
-import { CHAVES_STORAGE } from '../config.js';
+import { lerEscolha, salvarPreferencia, lerAvisoPendente } from '../utils/armazenamento.js';
+import { CHAVES_STORAGE, FILTROS_STATUS, ORDENACOES } from '../config.js';
 
 const grade = document.querySelector('#grade-livros');
 const carregando = document.querySelector('#carregando');
@@ -22,8 +22,8 @@ const ROTULOS_STATUS = {
 
 let livros = [];
 // Preferências restauradas do localStorage (ID 14); valores inválidos caem no padrão
-let filtroStatus = lerPreferencia(CHAVES_STORAGE.filtroStatus, 'todos');
-let ordenacao = lerPreferencia(CHAVES_STORAGE.ordenacao, 'recentes');
+let filtroStatus = lerEscolha(CHAVES_STORAGE.filtroStatus, FILTROS_STATUS, 'todos');
+let ordenacao = lerEscolha(CHAVES_STORAGE.ordenacao, ORDENACOES, 'recentes');
 
 // Monta um card com createElement e textContent (nunca innerHTML com dados vindos da API)
 function criarCard(livro) {

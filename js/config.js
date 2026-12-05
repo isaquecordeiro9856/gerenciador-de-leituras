@@ -14,3 +14,7 @@ export const CHAVES_STORAGE = {
   ordenacao: 'booktracker.sort', // localStorage: última ordenação escolhida
   avisoPendente: 'booktracker.flash', // sessionStorage: aviso da página anterior
 };
+
+// Valores aceitos para as preferências salvas (ID 14): o que não estiver aqui volta ao padrão.
+export const FILTROS_STATUS = ['todos', 'quero-ler', 'lendo', 'lido'];
+export const ORDENACOES = ['recentes', 'az'];
