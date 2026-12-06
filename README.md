@@ -69,7 +69,7 @@ npm run api
 
 Deixe o terminal do `npm run api` aberto: ele sobe o JSON Server em `http://localhost:3000` usando o `db.json`. Sem ele, a estante mostra uma mensagem de erro e o cadastro não é salvo.
 
-Abra a pasta no VS Code e abra o `index.html` com a extensão **Live Server** (ou direto no navegador).
+Abra a pasta no VS Code e abra o `index.html` com a extensão **Live Server**. Abrir o arquivo direto no navegador (`file://`) não funciona: os módulos ES (`type="module"`) exigem um servidor HTTP.
 
 A busca por ISBN usa a Google Books sem chave de API, que tem limite diário para acessos anônimos. Quando o limite é atingido, a página avisa e você pode preencher os dados manualmente.
 
