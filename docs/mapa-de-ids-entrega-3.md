@@ -1,6 +1,6 @@
 # Mapa de IDs — Entrega 3 (O Motor)
 
-Links apontam para as linhas do código na tag [`entrega-3`](https://github.com/isaquecordeiro9856/gerenciador-de-leituras/tree/entrega-3). Os números de linha foram conferidos com `git grep -n` sobre o commit `74aa837`, que é o código desta entrega.
+Links apontam para as linhas do código na tag [`entrega-3`](https://github.com/isaquecordeiro9856/gerenciador-de-leituras/tree/entrega-3). Os números de linha foram conferidos com `git grep -n` sobre o commit `4d49e49`, que é o código desta entrega.
 
 Base dos links: `https://github.com/isaquecordeiro9856/gerenciador-de-leituras/blob/entrega-3/`
 
